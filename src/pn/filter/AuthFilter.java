@@ -22,12 +22,10 @@ public class AuthFilter implements Filter {
         HttpServletResponse res = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
 
-        if (session != null && session.getAttribute("user") != null) {
-            // Utilisateur authentifié, on continue
+        if (session != null && session.getAttribute("util") != null) {
             chain.doFilter(request, response);
         } else {
-            // Non authentifié -> redirection vers login
-            res.sendRedirect(req.getContextPath() + "/login.jsp");
+            res.sendRedirect(req.getContextPath() + "/Loginfrm.jsp");
         }
     }
 

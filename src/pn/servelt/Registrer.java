@@ -1,6 +1,7 @@
 package pn.servelt;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 import java.util.UUID;
 
 import javax.servlet.ServletException;
@@ -20,7 +21,7 @@ import pn.services.UserService;
 @WebServlet("/Registrer")
 public class Registrer extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	 private static final String VUE="/WEB-INF/Inscriptionfrm.jsp";
+	 private static final String VUE="/Inscriptionfrm.jsp";
        
     /**
      * @see HttpServlet#HttpServlet()
@@ -65,10 +66,12 @@ public class Registrer extends HttpServlet {
 		 UserService userservice = new  UserService();
 		 boolean succes=userservice.register(user);
 		 if(succes) {
-			response.sendRedirect("Login.jsp?succes=Inscription réussie ! Vous pouvez vous connecter.");
-		 }else {
-			 response.sendRedirect("Inscription.jsp?error=Cet email est déjà utilisé");
-		 }
+			    String message = java.net.URLEncoder.encode("Inscription réussie ! Vous pouvez vous connecter.", "UTF-8");
+			    response.sendRedirect("Loginfrm.jsp?success=" + message);
+			} else {
+			    String error = java.net.URLEncoder.encode("Cet email est déjà utilisé", "UTF-8");
+			    response.sendRedirect("Inscriptionfrm.jsp?error=" + error);
+			}
 		
 		
 	}
